@@ -3,32 +3,40 @@
 
 
 float celsius_to_fahrenheit(float celsius){
+    // Returns celsius to fahrenheit.
     return (9./5.) * celsius + 32.;
 }
 
 float fahrenheit_to_celsius(float fahrenheit){
+    // Returns farenheit to celsius.
     return (5./9.) * (fahrenheit - 32.);
 }
 
 float celsius_to_kelvin(float celsius){
+    // Returns celsius to kelvin.
     return celsius + 273.15;
 }
 
 float kelvin_to_celsius(float kelvin){
+    // Returns kelvin to celsius.
     return kelvin - 273.15;
 }
 
 float fahrenheit_to_kelvin(float fahrenheit){
+    // Returns fahrenheit to kelvin.
     float celsius = fahrenheit_to_celsius(fahrenheit);
     return celsius_to_kelvin(celsius);
 }
 
 float kelvin_to_fahrenheit(float kelvin){
+    // Returns kelvin to fahrenheit.
     float celsius = kelvin_to_celsius(kelvin);
     return celsius_to_fahrenheit(celsius);
 }
 
 void categorize_temperature(float celsius){
+
+    // Displays weather advisories to stdout according to the temperature.
     if(celsius < 0){
         printf("Freezing: Wear a warm jacket and don't stay outside too long.\n");
     } else if(celsius < 10){
@@ -47,6 +55,8 @@ int main(){
 
     float temperature;
     printf("Enter the temperature: ");
+
+    // Error handling loop for temperature input.
     while(1){
 
         if(scanf("%f", &temperature)){
@@ -54,7 +64,8 @@ int main(){
         } else {
 
             printf("Bad input for temperature. Try again\n");
-
+            
+            // These lines (while (getchar() ...)) clear stdin buffer for continous scanf calls.
             while (getchar() != '\n' && !feof(stdin) && !ferror(stdin));
         }
 
@@ -63,6 +74,8 @@ int main(){
 
     int userChoiceTempType;
     printf("Choose the current scale (1) Celsius, (2) Fahrenheit, (3) Kelvin: ");
+
+    // Error handling loop for 1-3 current scale input.
     while(1){
         if(scanf("%d", &userChoiceTempType) && userChoiceTempType >= 1 && userChoiceTempType <= 3 && (userChoiceTempType != 3 || temperature >= 0)){
             break;
@@ -77,6 +90,8 @@ int main(){
 
     int userChoiceTempConvert;
     printf("Convert to (1) Celsius, (2) Fahrenheit, (3) Kelvin: ");
+    
+    // Error handling loop for 1-3 convert scale input.
     while(1){
         
         if((scanf("%d", &userChoiceTempConvert) && userChoiceTempConvert >= 1 && userChoiceTempConvert <= 3) && (userChoiceTempConvert != userChoiceTempType)){
@@ -91,6 +106,7 @@ int main(){
     float converted_temp, celsius;
 
 
+    // Branch cases for depending on user input. This maps all possible current scales and conversion scales.
     if(userChoiceTempType == 1 && userChoiceTempConvert == 2){
         celsius = temperature;
         converted_temp = celsius_to_fahrenheit(celsius);

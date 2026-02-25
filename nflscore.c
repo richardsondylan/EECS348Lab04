@@ -40,9 +40,16 @@ int main(){
     // Main execution loop
     while(userInputScore > 1){
         printf("Enter a score: ");
-        scanf("%d", &userInputScore);
+        if(scanf("%d", &userInputScore)){
+
+            possibilitySolver(userInputScore);
+        } else{
+            printf("Invalid input. Try again.\n");
+            userInputScore = 2;
+            while (getchar() != '\n' && !feof(stdin) && !ferror(stdin));
+
+        }
         
-        possibilitySolver(userInputScore);
 
     }
     return 0;

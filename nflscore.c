@@ -41,7 +41,7 @@ int main(){
     while(userInputScore > 1){
         printf("Enter a score: ");
         if(scanf("%d", &userInputScore)){
-
+            
             possibilitySolver(userInputScore);
         } else{
             printf("Invalid input. Try again.\n");

@@ -35,8 +35,21 @@ int main(){
 
     float temperature;
 
+
+
     printf("Enter the temperature: ");
-    scanf("%f", &temperature);
+    if(scanf("%f", &temperature)){
+        int userChoiceTempType;
+        printf("Choose the current scale (1) Celsius, (2) Fahrenheit, (3) Kelvin: ");
+        if(scanf("%d", userChoiceTempType)){
+
+        } else{
+
+        }
+    } else {
+        printf("Expected numerical type for temperature.\n");
+        return -1;
+    }
 
 
     return 0;

@@ -3,27 +3,29 @@
 
 
 float celsius_to_fahrenheit(float celsius){
-
+    return (9./5.) * celsius + 32.;
 }
 
 float fahrenheit_to_celsius(float fahrenheit){
-
+    return (5./9.) * (fahrenheit - 32.);
 }
 
 float celsius_to_kelvin(float celsius){
-
+    return celsius + 273.15;
 }
 
 float kelvin_to_celsius(float kelvin){
-
+    return kelvin - 273.15;
 }
 
 float fahrenheit_to_kelvin(float fahrenheit){
-
+    float celsius = fahrenheit_to_celsius(fahrenheit);
+    return celsius_to_kelvin(celsius);
 }
 
 float kelvin_to_fahrenheit(float kelvin){
-
+    float celsius = kelvin_to_celsius(kelvin);
+    return celsius_to_fahrenheit(celsius);
 }
 
 void categorize_temperature(float celsius){
@@ -58,7 +60,7 @@ int main(){
                     converted_temp = celsius_to_fahrenheit(celsius);
                     
                     printf("Converted temperature: %f degrees fahrenheit\n", converted_temp);
-
+                    
                 }
                 else if(userChoiceTempType == 1 && userChoiceTempConvert == 3){
                     celsius = temperature;
@@ -88,7 +90,8 @@ int main(){
 
                     printf("Converted temperature: %f degrees fahrenheit\n", converted_temp);
                 }
-
+                
+                categorize_temperature(celsius);
 
 
             } else{
